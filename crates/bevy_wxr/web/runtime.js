@@ -46,7 +46,10 @@ export async function startXR({
     alpha: false,
   });
   if (!gl) throw Error("WebGL2 unavailable");
-  const tick = (await init()) ?? window.xrTick;
+  // wasm-bindgen returns the exports object. A standalone renderer can
+  // instead supply its own frame callback without creating a Bevy App.
+  const initialized = await init();
+  const tick = typeof initialized === "function" ? initialized : window.xrTick;
   if (typeof tick !== "function") throw Error("Missing XR frame callback");
   let session, desktopId;
   function renderDesktop() {
