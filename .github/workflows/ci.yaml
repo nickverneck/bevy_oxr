@@ -29,6 +29,8 @@ jobs:
 
       - name: check
         run: cargo check --all --all-targets
+      - run: cargo test --locked -p bevy_wxr
+      - run: cargo check --locked -p bevy_wxr --features bevy_mod_openxr
   check_windows:
     name: Check Windows
     runs-on: windows-latest
@@ -65,3 +67,4 @@ jobs:
       - run: cargo check --target wasm32-unknown-unknown -p bevy_mod_openxr
       - run: cargo check --target wasm32-unknown-unknown -p bevy_mod_webxr
       - run: cargo check --target wasm32-unknown-unknown -p bevy_xr_utils
+      - run: cargo check --locked --target wasm32-unknown-unknown -p bevy_wxr

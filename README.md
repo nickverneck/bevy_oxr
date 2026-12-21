@@ -1,6 +1,6 @@
 # Bevy Mod XR
 
-A crate for adding openxr (and in the future webxr) support to Bevy. 
+Bevy XR cameras and native OpenXR support. For browser WebXR and portable input, start with [bevy_wxr](crates/bevy_wxr/README.md). It uses the pinned WXR runtime and provides the WebGL2 browser host.
 
 To see it in action run the example in `crates/bevy_openxr/examples` with `cargo run -p bevy_mod_openxr --example 3d_scene`
 

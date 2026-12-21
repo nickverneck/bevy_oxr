@@ -1,0 +1,29 @@
+[package]
+name = "bevy_wxr"
+description = "Bevy Mod XR integration with WXR tracking, WebXR and optional OpenXR"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+repository = "https://github.com/nickverneck/bevy_oxr"
+publish = false
+
+[features]
+bevy_mod_openxr = ["dep:bevy_mod_openxr", "dep:openxr"]
+
+[dependencies]
+bevy = { version = "0.20.1", default-features = false, features = ["default_app", "std", "bevy_window", "bevy_core_pipeline", "zstd_rust"] }
+bevy_mod_xr = { path = "../bevy_xr", default-features = false }
+wxr = { git = "https://github.com/nickverneck/wxr.git", rev = "2e85a0a1e60adcc91bcba5ad5b427b23e44592d7" }
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+bevy_mod_openxr = { workspace = true, optional = true }
+openxr = { workspace = true, optional = true }
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+bevy = { version = "0.20.1", default-features = false, features = ["webgl2"] }
+wxr-webxr = { git = "https://github.com/nickverneck/wxr.git", rev = "2e85a0a1e60adcc91bcba5ad5b427b23e44592d7", default-features = false }
+wasm-bindgen = "0.2"
+wasm-bindgen-futures = "0.4"
+js-sys = "0.3"
+web-sys = { version = "0.3", features = ["HtmlCanvasElement", "Window", "Document"] }
+raw-window-handle = "0.6"
