@@ -7486,7 +7486,7 @@ checksum = "3ad82d2a33cdc9674dc7465672f271e096168fcdbe0f799d9e6db8c5892679dc"
 [[package]]
 name = "wxr"
 version = "0.1.2"
-source = "git+https://github.com/nickverneck/wxr.git?rev=2e85a0a1e60adcc91bcba5ad5b427b23e44592d7#2e85a0a1e60adcc91bcba5ad5b427b23e44592d7"
+source = "git+https://github.com/aliciaworks/wxr.git?branch=main#39f07d3fb13892c01b70b094179d10b2406bdd96"
 dependencies = [
  "glam 0.34.3",
  "thiserror 2.0.21",
@@ -7495,7 +7495,7 @@ dependencies = [
 [[package]]
 name = "wxr-webxr"
 version = "0.1.2"
-source = "git+https://github.com/nickverneck/wxr.git?rev=2e85a0a1e60adcc91bcba5ad5b427b23e44592d7#2e85a0a1e60adcc91bcba5ad5b427b23e44592d7"
+source = "git+https://github.com/aliciaworks/wxr.git?branch=main#39f07d3fb13892c01b70b094179d10b2406bdd96"
 dependencies = [
  "js-sys",
  "thiserror 2.0.21",
